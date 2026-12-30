@@ -1,0 +1,92 @@
+# Written by the open-source factory (npm run review / verify): never part of a PR.
+name: factory-checks
+on:
+  push:
+    branches: ['factory-checks/**']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      FC_BASE: ab23c588e9074a12ac8933e0a3f8e7d69be72751
+      FC_BASE_BRANCH: "main"
+      FC_BODY: "IyMgU3VtbWFyeQoKLSBLZWVwIGB0aXRsZWAgYW5kIGBkcmFmdGAgYXMgbnVsbCBmaWVsZHMgd2hlbiBlZGl0aW5nIE1hcmtkb3duIG9yIE1EWCB3aXRoIGV4cGxpY2l0IFlBTUwgZnJvbnRtYXR0ZXIuCi0gS2VlcCB1bmxhYmVsbGVkIE1EWCBleHByZXNzaW9ucyBhbmQgc2hvcnRoYW5kIGJsb2NrcyB3aXRoIG5lc3RlZCBrZXlzIGluIHRoZSBib2R5LgoKYGBgdGV4dAotLS15YW1sIG9yIC0tLXltbCArIHt0aXRsZSwgZHJhZnR9IOKGkiB0d28gZmllbGRzIHdpdGggbnVsbCB2YWx1ZXMKLS0tICsge3Byb3BzLnRpdGxlfSAgICAgICAgICAgICAgICDihpIgYm9keSB0ZXh0Ci0tLXlhbWwgKyB7e3RpdGxlfX0gICAgICAgICAgICAgICAg4oaSIGJvZHkgdGV4dApgYGAKCiMjIFdoeQoKQXV0aG9ycyBjYW4gZWRpdCB0aGUgYm9keSB3aXRob3V0IG1vdmluZyBmaWVsZCBuYW1lcyBpbnRvIHRoZSBwYWdlLiBUaGUgZWRpdG9yIGFuZCBsb2NhbCBHcmFwaFFMIHNob3cgb25seSB0aGUgYm9keS4KCkZpeGVzICM4MjUwLgoKIyMgRXZpZGVuY2UKCltCZWZvcmUgYW5kIGFmdGVyIHRlc3QgcnVuc10oaHR0cHM6Ly9naXRodWIuY29tL2FreXNpbC90aW5hY21zL2FjdGlvbnMvcnVucy81MjY2OTI5NDc0MSkKCioqQmVmb3JlOioqIGBrZWVwcyBzaG9ydGhhbmQgZmllbGRzIG9uIGEgJXMgYm9keSBlZGl0IHdpdGggJXNgIGZhaWxlZCBmb3IgYm90aCBvcGVuZXJzIGluIGJvdGggZm9ybWF0cy4gVGhlIHBsYXlncm91bmQgc2hvd2VkIHRoZSBZQU1MIGluIE1hcmtkb3duIGFuZCBhIHBhcnNlIGVycm9yIGluIE1EWC4KCioqQWZ0ZXI6KiogQWxsIGZvdXIgY2FzZXMgcGFzc2VkLiBUaGUgcGxheWdyb3VuZCBzaG93ZWQgb25seSBgUmVzdGAuIFJlb3BlbmluZyB0aGUgZWRpdGVkIGZpbGVzIHJldHVybmVkIGJvdGggbnVsbCBmaWVsZHMsIGFuZCBHcmFwaFFMIHJldHVybmVkIHRoZSBzYW1lIGJvZHkgYXMgYSBwbGFpbiBmaWxlLiBOZXN0ZWQga2V5cyBhbHNvIHN1cnZpdmVkIGEgYm9keSBlZGl0LgoKVGhlIDczMiBhZGFwdGVyIGFuZCBHcmFwaFFMIHRlc3RzIGFuZCB0aGUgdjQgcGFja2FnZSB0eXBlIGNoZWNrcyBwYXNzZWQuIEkgZGlkbid0IHJ1biB0aGUgZnVsbCBtb25vcmVwbyBzdWl0ZS4gW0RlcGVuZGVuY3kgUmV2aWV3XShodHRwczovL2dpdGh1Yi5jb20vYWt5c2lsL3RpbmFjbXMvYWN0aW9ucy9ydW5zLzUyNjY3OTkxMTg1L2pvYi8xNjI5OTIwOTM3NDgpIGNvdWxkbid0IHJ1biBvbiB0aGUgZm9yayBiZWNhdXNlIEdpdEh1YiByZXF1aXJlcyB0aGUgZGVwZW5kZW5jeSBncmFwaC4KCkNvbW1lbnRlZC1vdXQgc2hvcnRoYW5kIHN1Y2ggYXMgYCMge3RpdGxlLCBkcmFmdH1gIHN0aWxsIHJlYWRzIGFzIGJvZHkgdGV4dC4KCiMjIE1lcmdlIERhbmdlcgoKKipEb29yOioqIFR3by13YXkKCioqQmxhc3QgUmFkaXVzOioqIEZyb250bWF0dGVyCgpUaGUgY2hhbmdlIGFmZmVjdHMgdGhlIHNoYXJlZCBNYXJrZG93biBhbmQgTURYIHJlYWRlciBpbiB0aGUgdjQgbG9jYWwgZGF0YSBsYXllci4gUmV2ZXJ0IHRoZSBjaGFuZ2UgdG8gcmVzdG9yZSB0aGUgcHJldmlvdXMgYmVoYXZpb3IuCgoqKlNlY3VyaXR5OioqIFVuY2hhbmdlZAoKVGhlIGV4aXN0aW5nIFlBTUwgdmFsaWRhdGlvbiwgY29uZmxpY3QgY2hlY2tzIGFuZCByZXN0cmljdGlvbnMgb24gZXhlY3V0YWJsZSBmcm9udG1hdHRlciByZW1haW4gaW4gcGxhY2UuIE5vIHNlcGFyYXRlIHNlY3VyaXR5IHJldmlldyB3YXMgcGVyZm9ybWVkLg=="
+      NX_DAEMON: 'false'
+    steps:
+      - name: machine
+        run: df -h / || true; nproc; free -g || true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: the tree to verify
+        run: |
+          git checkout --detach HEAD^
+          git update-ref "refs/remotes/origin/$FC_BASE_BRANCH" "$FC_BASE"
+          git symbolic-ref refs/remotes/origin/HEAD "refs/remotes/origin/$FC_BASE_BRANCH"
+          echo "tree $(git rev-parse 'HEAD^{tree}') on $(git merge-base HEAD "origin/$FC_BASE_BRANCH")"
+          git config --global user.name "$(git log -1 --format=%an)"
+          git config --global user.email "$(git log -1 --format=%ae)"
+          git fetch --quiet --force --tags https://github.com/tinacms/tinacms || echo "upstream's tags could not be fetched"
+          mkdir -p "$RUNNER_TEMP/fc/res"
+          if [ -n "$FC_BODY" ]; then echo "$FC_BODY" | base64 -d > "$RUNNER_TEMP/fc/pr-body.md"; echo "PR_BODY_FILE=$RUNNER_TEMP/fc/pr-body.md" >> "$GITHUB_ENV"; fi
+          cat > "$RUNNER_TEMP/fc/run.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FC_NAME" | base64 -d > "$r/$i.name"
+          echo "$FC_CMD" | base64 -d > "$RUNNER_TEMP/fc/cmd-$i.sh"
+          echo "$ $(cat "$RUNNER_TEMP/fc/cmd-$i.sh")"
+          s=$(date +%s)
+          bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/$i.code"
+          if [ "$c" -ne 0 ]; then
+            echo "::warning::$(cat "$r/$i.name") failed (exit $c); running it once more"
+            bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.rerun.out"
+            echo "${PIPESTATUS[0]}" > "$r/$i.rerun.code"
+          fi
+          echo $(( $(date +%s) - s )) > "$r/$i.seconds"
+          exit 0
+          FACTORY_EOF
+          cat > "$RUNNER_TEMP/fc/setup.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FS_CMD" | base64 -d > "$RUNNER_TEMP/fc/setup-$i.sh"
+          unset FS_CMD
+          bash --noprofile --norc -eo pipefail "$RUNNER_TEMP/fc/setup-$i.sh" 2>&1 | tee "$r/setup-$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/setup-$i.code"
+          [ "$c" -eq 0 ] || echo "::warning::setup step failed (exit $c)"
+          exit 0
+          FACTORY_EOF
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "v22.24.0"
+      - name: package managers
+        run: corepack enable || true
+      - name: "check 1: install"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: aW5zdGFsbA==
+          FC_CMD: cG5wbSBpbnN0YWxs
+        run: bash "$RUNNER_TEMP/fc/run.sh" 0
+      - name: "check 2: changeset"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: Y2hhbmdlc2V0
+          FC_CMD: bm9kZSAuZ2l0aHViL3NjcmlwdHMvY2hlY2stY2hhbmdlc2V0Lm1qcyBvcmlnaW4vSEVBRA==
+        run: bash "$RUNNER_TEMP/fc/run.sh" 1
+      - name: results
+        if: always()
+        run: |
+          df -h / || true
+          cd "$RUNNER_TEMP/fc/res" && for f in *.out; do [ -f "$f" ] && tail -c 200000 "$f" > "$f.tail" && mv "$f.tail" "$f"; done; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-checks-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fc/res
+          retention-days: 7
